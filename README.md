@@ -53,7 +53,6 @@ flowchart LR
     end
 
     MIC --> ESP
-    BTN --> ESP
     ESP --> OLED
     ESP --> SPK
 
