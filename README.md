@@ -38,7 +38,6 @@ BokBoki divides processing across two independent microcontrollers to keep audio
 flowchart LR
     subgraph IN["📥 Input Sensors"]
         MIC["INMP441 I2S Mic"]
-        BTN["3x Push Buttons"]
         US["HC-SR04 Ultrasonic"]
     end
 
@@ -183,4 +182,3 @@ Developed in the **Department of Computer Science & Engineering, University of A
 > **Supervised by:** **Dr. Nazmun Nahid**, Assistant Professor, Department of CSE, University of Asia Pacific.
 ````[cite: 3, 4, 8, 10, 11, 15, 16, 17, 19, 20, 21, 22, 24, 26, 27, 29, 30, 31, 32, 34, 35, 36, 37]
 
-**Quick tip:** Click the **Copy** button in the top-right corner of the box above (seen in your screenshot), paste it into `README.md` in VS Code or on GitHub, and make sure the file starts directly with `<div align="center">` (without any ```` ```markdown ```` wrapper around the whole file).
