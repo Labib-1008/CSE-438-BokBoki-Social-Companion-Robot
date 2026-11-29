@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 # 🤖 BokBoki: AI-Powered Social Companion Robot
@@ -61,7 +60,6 @@ flowchart LR
 
     US --> NANO
     NANO --> MOT
-
 ```
 
 ### Proximity Movement Logic (`50 ms` Polling Loop)
@@ -74,7 +72,6 @@ graph TD
     B -->|No target / Out of range| E["🛑 STOP"]
     C -->|Comfortable social zone| F["⬆️ MOVE FORWARD"]
     D -->|Personal space threshold| G["⬇️ MOVE BACKWARD"]
-
 ```
 
 ---
@@ -82,7 +79,7 @@ graph TD
 ## 🔌 Hardware & Pin Interfaces
 
 | Subsystem | Component | Interface | Role in BokBoki |
-| --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- |
 | **Conversation** | `ESP32-S3 Super Mini` | Wi-Fi, I2S, I2C | Runs Xiaozhi AI client & manages audio/display |
 | **Conversation** | `INMP441 Microphone` | `I2S` (`SCK, WS, SD`) | Digital voice capture |
 | **Conversation** | `MAX98357A Amplifier` | `I2S` (`BCLK, LRC, DIN`) | Class-D audio amplification to speaker |
@@ -119,37 +116,44 @@ BokBoki-Social-Companion-Robot/
 └── 📂 evaluation/
     ├── survey1_requirements.csv        # Pre-design user needs survey (n = 16)
     └── survey2_performance.csv         # Post-prototype user testing survey (n = 8)
-
 ```
 
 ---
 
 ## 🚀 Quick Start & Setup
 
+<details>
+<summary><b>1️⃣ Flash Movement Firmware (Arduino Nano)</b></summary>
+
 1. Open `firmware/arduino_movement/sketch_bokboki.ino` in **Arduino IDE**.
 2. Go to **Sketch → Include Library → Manage Libraries...**, search for **`NewPing`**, and install it.
 3. Select **Board:** `Arduino Nano` (and `ATmega328P (Old Bootloader)` if using a CH340 clone).
 4. Click **Upload**. Verify via Serial Monitor (`9600` / `115200` baud) that distances update every `50 ms`.
 
+</details>
+
+<details>
+<summary><b>2️⃣ Configure Conversation Firmware (ESP32-S3 Super Mini)</b></summary>
+
 1. Clone or download the upstream [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32) repository.
 2. Map the `INMP441` (I2S Mic), `MAX98357A` (I2S Amp), `SSD1306 0.96" OLED` (I2C), and push-button pins according to `hardware/circuits/main_controller_circuit.png`.
 3. Build and flash using **ESP-IDF** or **PlatformIO**, then connect the device to Wi-Fi via its captive portal.
+
+</details>
 
 ---
 
 ## 📊 Survey & Evaluation Highlights
 
 ### Pre-Design Requirements Survey (`n = 16`)
-
 * **93.8%** of respondents at least sometimes wish they had someone to talk to during the day.
 * **81.3%** spend **4+ hours alone** at home daily and preferred a **medium, tabletop-sized** companion.
 * **87.5%** ranked **conversation** and **daily reminders** as the most valuable features.
 * **93.8%** emphasized strict privacy (never sharing personal information), and **62.5%** prefer initiating conversations themselves rather than being interrupted.
 
 ### Post-Testing Performance Survey (`n = 8`)
-
 | Evaluation Metric | Top-Two Box Score | Breakdown |
-| --- | --- | --- |
+| :--- | :---: | :--- |
 | **Overall Interaction Experience** | **100%** | 50.0% Excellent • 50.0% Good |
 | **Question Understanding** | **100%** | 50.0% Very Well • 50.0% Well |
 | **Response Relevance & Accuracy** | **100%** | 62.5% Very Satisfied • 37.5% Satisfied |
@@ -158,7 +162,6 @@ BokBoki-Social-Companion-Robot/
 ---
 
 ## 🗺️ Roadmap & Future Improvements
-
 * [ ] **Unified Single-Controller Architecture:** Merge motor control onto the `ESP32-S3` (or link controllers via UART) so BokBoki turns toward the speaker and pauses movement while listening, reducing cost toward **< Tk 3,000**.
 * [ ] **Voice Reminders:** Add scheduled spoken reminders (requested by `87.5%` of survey respondents).
 * [ ] **Hardware Privacy Controls:** Integrate a physical microphone cut-off switch and one-click conversation history deletion.
@@ -171,14 +174,13 @@ BokBoki-Social-Companion-Robot/
 Developed in the **Department of Computer Science & Engineering, University of Asia Pacific (UAP)** (November 2026).
 
 | Member | Student ID | Primary Contributions |
-| --- | --- | --- |
+| :--- | :---: | :--- |
 | **MD. Fairuz Anam** | `23101122` | Main controller circuit, hardware integration, 3D chassis design, physical assembly & demo |
 | **MD Asadullah** | `23101126` | Project ideation, movement/power hardware selection & movement subsystem circuit |
 | **Nabiha Afrin** | `23101125` | Literature review, Survey 1 & Survey 2 design/analysis & user-centered evaluation |
 | **Faiaz Masnun Labib** | `23101128` | System architecture diagrams, workflow/pseudocode, Xiaozhi firmware exploration & Arduino movement code |
 
 > **Supervised by:** **Dr. Nazmun Nahid**, Assistant Professor, Department of CSE, University of Asia Pacific.
+````[cite: 3, 4, 8, 10, 11, 15, 16, 17, 19, 20, 21, 22, 24, 26, 27, 29, 30, 31, 32, 34, 35, 36, 37]
 
-```[cite: 3, 4, 8, 10, 11, 15, 16, 17, 19, 20, 21, 22, 24, 26, 27, 29, 30, 31, 32, 34, 35, 36, 37]
-
-```
+**Quick tip:** Click the **Copy** button in the top-right corner of the box above (seen in your screenshot), paste it into `README.md` in VS Code or on GitHub, and make sure the file starts directly with `<div align="center">` (without any ```` ```markdown ```` wrapper around the whole file).
